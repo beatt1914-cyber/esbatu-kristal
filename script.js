@@ -43,6 +43,18 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.product-card, .feature-card, .step, .gallery-item').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(30px)';
-    el.style.transition = 'all 0.6s ease-out';
+    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
     observer.observe(el);
 });
+
+// Hide map placeholder when iframe is loaded
+const mapIframe = document.querySelector('.map-wrapper iframe');
+if (mapIframe) {
+    mapIframe.addEventListener('load', () => {
+        const placeholder = document.querySelector('.map-placeholder');
+        if (placeholder) {
+            placeholder.style.opacity = '0';
+            setTimeout(() => placeholder.style.display = 'none', 500);
+        }
+    });
+}
